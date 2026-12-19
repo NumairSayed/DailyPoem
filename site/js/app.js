@@ -109,7 +109,11 @@ function renderHome() {
   current = null;
   renderTools(null);
   document.title = SITE.title || "Poems";
-  const latest = POEMS[POEMS.length - 1];
+  // "today's poem": the most recently dated one, else the highest number
+  const dated = POEMS.filter((p) => /^\d{4}-\d{2}-\d{2}/.test(p.date));
+  const latest = dated.length
+    ? dated.reduce((a, b) => (b.date > a.date || (b.date === a.date && b.number > a.number) ? b : a))
+    : POEMS[POEMS.length - 1];
 
   const list = h("ul", { class: "index" });
   const fill = (q = "") => {
