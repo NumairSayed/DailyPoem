@@ -77,8 +77,8 @@ function sizeButtons() {
     store.set("scale", next);
   };
   return [
-    h("button", { class: "tool", title: "Smaller text", "aria-label": "Smaller text", onclick: step(-0.05) }, h("span", { style: "font-size:12px" }, "A")),
-    h("button", { class: "tool", title: "Larger text", "aria-label": "Larger text", onclick: step(0.05) }, h("span", { style: "font-size:17px" }, "A")),
+    h("button", { class: "tool size", title: "Smaller text", "aria-label": "Smaller text", onclick: step(-0.05) }, h("span", { style: "font-size:12px" }, "A")),
+    h("button", { class: "tool size", title: "Larger text", "aria-label": "Larger text", onclick: step(0.05) }, h("span", { style: "font-size:17px" }, "A")),
   ];
 }
 function scriptToggle(p) {
@@ -108,6 +108,7 @@ function renderTools(p) {
 function renderHome() {
   current = null;
   renderTools(null);
+  document.body.dataset.view = "home";
   document.title = SITE.title || "Poems";
   // "today's poem": the most recently dated one, else the highest number
   const dated = POEMS.filter((p) => /^\d{4}-\d{2}-\d{2}/.test(p.date));
@@ -184,6 +185,7 @@ function lookupFor(p) {
 function renderPoem(p, { keepScroll = false } = {}) {
   current = p;
   renderTools(p);
+  document.body.dataset.view = "poem";
   document.title = `${displayTitle(p)} · ${SITE.title || "Poems"}`;
   const urduAvail = hasUrdu(p);
   const mode = urduAvail ? store.get("script", "both") : "roman";
@@ -315,6 +317,7 @@ function renderPoem(p, { keepScroll = false } = {}) {
       prev ? h("a", { class: "prev", href: `#/${prev.number}` }, h("span", { class: "lbl" }, "← Previous"), h("span", { class: "tt" + (prev.title ? "" : " untitled") }, displayTitle(prev))) : h("span"),
       next ? h("a", { class: "next", href: `#/${next.number}` }, h("span", { class: "lbl" }, "Next →"), h("span", { class: "tt" + (next.title ? "" : " untitled") }, displayTitle(next))) : null
     ),
+    h("div", { class: "to-index" }, h("a", { href: "#/" }, "All poems")),
     h(
       "div",
       { class: "kbd-hint" },

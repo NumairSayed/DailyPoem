@@ -72,6 +72,23 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   color: var(--ink-2);
 }
 .bar-home:hover { color: var(--accent); }
+.bar-back { display: none; align-items: center; gap: .35rem; }
+.bar-back svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+[data-view="poem"] .bar-home {
+  padding: .45rem 1rem .45rem .7rem; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--card); color: var(--ink); letter-spacing: .16em; font-size: 12.5px;
+  transition: border-color .25s, color .25s, background .25s;
+}
+[data-view="poem"] .bar-home:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+[data-view="poem"] .bar-mark, [data-view="poem"] #bar-title { display: none; }
+[data-view="poem"] .bar-back { display: inline-flex; }
+.to-index { text-align: center; margin-top: 1.2rem; }
+.to-index a {
+  display: inline-block; padding: .55rem 1.4rem; border: 1px solid var(--line); border-radius: 999px;
+  font-size: 12.5px; letter-spacing: .22em; text-transform: uppercase; font-weight: 600; color: var(--ink-2);
+  transition: border-color .25s, color .25s, background .25s;
+}
+.to-index a:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
 .bar-mark {
   width: 9px; height: 9px; transform: rotate(45deg);
   border: 1px solid var(--accent); display: inline-block;
@@ -308,7 +325,8 @@ footer.foot { text-align: center; color: var(--muted); font-style: italic; font-
   .masthead { padding-top: 2.5rem; }
   .index a { grid-template-columns: 2rem 1fr; }
   .index .tu { grid-column: 2; text-align: right; max-width: none; margin-top: -.3rem; }
-  .bar-home span:last-child { display: none; }
+  .tool.size { display: none; }
+  [data-view="poem"] .bar-home { padding: .4rem .8rem .4rem .55rem; letter-spacing: .1em; }
   .lughat { grid-template-columns: auto 1fr; }
   .lughat .lu { grid-column: 2; }
   .lughat .lm { grid-column: 1 / -1; margin-bottom: .5rem; margin-top: -.3rem; }
