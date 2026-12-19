@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Write · Har Roz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Nastaliq+Urdu:wght@400&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.dataset.theme = localStorage.getItem("hr-theme") || "day";</script>
+<style>
+  .desk { max-width: 64rem; margin: 0 auto; padding: 2.5rem 0 6rem; }
+  .desk h1 { font-weight: 400; font-size: 2rem; margin: 0 0 .2rem; text-align: center; }
+  .desk .sub { text-align: center; color: var(--muted); font-style: italic; margin: 0 0 2rem; }
+  fieldset { border: 1px solid var(--line); border-radius: 14px; padding: 1.2rem 1.4rem 1.4rem; margin: 0 0 1.4rem; background: var(--card); }
+  legend { padding: 0 .5rem; font-size: 12px; letter-spacing: .26em; text-transform: uppercase; font-weight: 600; color: var(--accent); }
+  .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
+  .two { display: grid; gap: 1.2rem; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
+  label { display: block; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); font-weight: 600; }
+  label small { text-transform: none; letter-spacing: 0; font-weight: 400; font-style: italic; color: var(--muted); font-size: 13px; }
+  input, select, textarea {
+    display: block; width: 100%; margin-top: .4rem; padding: .55rem .75rem;
+    font: inherit; font-size: 17px; color: var(--ink); background: var(--bg);
+    border: 1px solid var(--line); border-radius: 9px; transition: border-color .2s;
+  }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+  textarea { resize: vertical; line-height: 1.6; min-height: 8rem; }
+  textarea.big { min-height: 22rem; }
+  textarea[dir="rtl"], input[dir="rtl"] { font-family: var(--nastaliq); font-size: 16px; line-height: 2.3; }
+  .row { display: flex; gap: .7rem; flex-wrap: wrap; align-items: center; justify-content: center; margin-top: 1.4rem; }
+  .btn {
+    padding: .65rem 1.4rem; border-radius: 999px; border: 1px solid var(--line);
+    font-size: 15px; letter-spacing: .08em; transition: background .2s, color .2s, border-color .2s;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.primary { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .btn.primary:hover { filter: brightness(1.08); color: var(--bg); }
+  .btn.small { padding: .3rem .9rem; font-size: 13px; }
+  .status { text-align: center; margin-top: 1rem; font-style: italic; min-height: 1.6em; }
+  .status.err { color: var(--accent); }
+  .warn { color: var(--accent); font-style: italic; font-size: 15px; margin: .6rem 0 0; }
+  .ok { color: var(--muted); font-style: italic; font-size: 15px; margin: .6rem 0 0; }
+  .hint { color: var(--muted); font-size: 15px; font-style: italic; margin: .2rem 0 .8rem; line-height: 1.5; }
+  .preview { max-height: 30rem; overflow: auto; text-align: center; padding: .5rem; }
+  .preview .stanza { margin-bottom: 1.6em; animation: none; }
+  .check { display: flex; align-items: center; gap: .5rem; font-size: 15px; text-transform: none; letter-spacing: 0; font-weight: 400; margin-top: 1rem; }
+  .check input { width: auto; margin: 0; }
+  code { font-size: 14px; background: var(--accent-soft); padding: 0 .3rem; border-radius: 4px; }
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="bar-home" href="./"><span class="bar-mark" aria-hidden="true"></span><span>Back to the poems</span></a>
+</header>
+<main id="app">
+<div class="desk">
+  <h1>Write today’s poem</h1>
+  <p class="sub">Publishing commits the poem to GitHub; the site rebuilds in about a minute and the email goes out.</p>
+
+  <details id="settings-box">
+    <summary class="btn small" style="display:inline-block;list-style:none;cursor:pointer;margin:0 auto 1rem">⚙ GitHub settings</summary>
+    <fieldset>
+      <legend>Connection</legend>
+      <p class="hint">Saved only in this browser. The token is a fine-grained GitHub token limited to this one repository with <code>Contents: Read and write</code> permission.</p>
+      <div class="grid">
+        <label>Owner <small>(your GitHub username)</small><input id="s-owner" autocomplete="off"></label>
+        <label>Repository<input id="s-repo" autocomplete="off" placeholder="DailyPoem"></label>
+        <label>Branch<input id="s-branch" autocomplete="off" placeholder="main"></label>
+        <label>Token<input id="s-token" type="password" autocomplete="off"></label>
+      </div>
+      <div class="row"><button class="btn small" id="s-save">Save settings</button></div>
+    </fieldset>
+  </details>
+
+  <fieldset>
+    <legend>Poem</legend>
+    <div class="grid">
+      <label>Which poem
+        <select id="which"></select>
+      </label>
+      <label>Number<input id="f-number" type="number" min="1"></label>
+      <label>Date<input id="f-date" type="date"></label>
+      <label>Language
+        <select id="f-language"><option value="urdu">Urdu</option><option value="english">English</option></select>
+      </label>
+    </div>
+    <div class="grid" style="margin-top:1rem">
+      <label>Title <small>(optional, roman)</small><input id="f-title"></label>
+      <label>Title in Urdu <small>(optional)</small><input id="f-title_ur" dir="rtl" lang="ur"></label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Verses</legend>
+    <p class="hint">One verse per line. Leave one empty line between stanzas. The Urdu must have the same stanzas and lines as the Roman — they’re shown line by line together.</p>
+    <div class="two">
+      <label>Roman<textarea id="f-roman" class="big" spellcheck="false"></textarea></label>
+      <label id="urdu-wrap">اردو<textarea id="f-urdu" class="big" dir="rtl" lang="ur" spellcheck="false"></textarea></label>
+    </div>
+    <div id="shape"></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Preface &amp; tashreeh</legend>
+    <div class="two">
+      <label>Preface <small>— shown above the poem</small><textarea id="f-preface"></textarea></label>
+      <label>Tashreeh <small>— explanation</small><textarea id="f-tashreeh" placeholder="A note on the whole poem…&#10;&#10;## 1&#10;Why stanza 1 was written…&#10;&#10;## 2.3&#10;A note on stanza 2, line 3…"></textarea></label>
+    </div>
+    <p class="hint">In the tashreeh, text at the top is about the whole poem. A line <code>## 2</code> starts a note for stanza 2; <code>## 2.3</code> for stanza 2, line 3. Each one gets a small ✦ beside its stanza.</p>
+  </fieldset>
+
+  <fieldset>
+    <legend>Words · لغت</legend>
+    <p class="hint">One word per line: <code>rukhsar = رُخسار = cheeks</code>. Use the spellings exactly as they appear in the poem. Alternate spellings: <code>intezar/intezaar = انتظار = waiting</code>. Words glossed in earlier poems already show their meaning automatically.</p>
+    <textarea id="f-glossary" spellcheck="false"></textarea>
+    <div class="row" style="justify-content:flex-start;margin-top:.7rem"><button class="btn small" id="suggest">Suggest words from earlier poems</button></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Preview</legend>
+    <div class="preview" id="preview"></div>
+  </fieldset>
+
+  <label class="check" style="justify-content:center"><input type="checkbox" id="f-notify" checked> Email her when this new poem is published</label>
+
+  <div class="row">
+    <button class="btn" id="download">Download .md</button>
+    <button class="btn primary" id="publish">Publish</button>
+  </div>
+  <p class="status" id="status"></p>
+</div>
+</main>
+
+<script type="module">
+import { parsePoem, serializePoem, shapeProblems, buildLookup, annotate, normRoman } from "./js/format.js";
+
+const $ = (id) => document.getElementById(id);
+const S = { get: (k) => localStorage.getItem("hr-admin-" + k) || "", set: (k, v) => localStorage.setItem("hr-admin-" + k, v) };
+let POEMS = [];
+let loadedSha = null; // set when editing an existing file
+let loadedPath = null;
+
+/* settings */
+for (const k of ["owner", "repo", "branch", "token"]) $("s-" + k).value = S.get(k);
+if (!$("s-repo").value) $("s-repo").value = "DailyPoem";
+if (!$("s-branch").value) $("s-branch").value = "main";
+if (!S.get("token")) $("settings-box").open = true;
+$("s-save").onclick = () => {
+  for (const k of ["owner", "repo", "branch", "token"]) S.set(k, $("s-" + k).value.trim());
+  status("Settings saved in this browser.");
+  $("settings-box").open = false;
+};
+
+function status(msg, err = false) { const el = $("status"); el.textContent = msg; el.classList.toggle("err", err); }
+const pad = (n) => String(n).padStart(3, "0");
+const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+/* load existing poems */
+try {
+  POEMS = (await (await fetch("data/poems.json", { cache: "no-cache" })).json()).poems;
+} catch { POEMS = []; }
+const next = Math.max(0, ...POEMS.map((p) => p.number)) + 1;
+$("which").append(new Option(`New poem (No. ${next})`, "new"));
+for (const p of POEMS.slice().reverse()) $("which").append(new Option(`Edit No. ${p.number} — ${p.title || (p.roman[0] || [""])[0].slice(0, 40)}`, p.number));
+newPoem();
+
+$("which").onchange = async () => {
+  const v = $("which").value;
+  if (v === "new") return newPoem();
+  await loadExisting(+v);
+};
+
+function newPoem() {
+  loadedSha = null; loadedPath = null;
+  fill({ number: next, date: today(), language: "urdu", roman: [], urdu: null, preface: [], glossary: [], tashreeh: {}, title: "", title_ur: "" });
+  $("f-notify").checked = true; $("f-notify").disabled = false;
+  $("publish").textContent = "Publish";
+}
+
+async function loadExisting(n) {
+  const path = `poems/${pad(n)}.md`;
+  status("Loading…");
+  try {
+    const r = await gh(`contents/${path}?ref=${encodeURIComponent(S.get("branch") || "main")}`);
+    const text = fromB64(r.content);
+    loadedSha = r.sha; loadedPath = path;
+    fill(parsePoem(text, n));
+    $("f-notify").checked = false; $("f-notify").disabled = true;
+    $("publish").textContent = "Save changes";
+    status("Loaded. Edits won’t send another email.");
+  } catch (e) {
+    // fall back to the built copy (read-only without a token)
+    const p = POEMS.find((x) => x.number === n);
+    if (p) fill(p);
+    loadedSha = null; loadedPath = path;
+    status("Couldn’t reach GitHub (" + e.message + "). Showing the published copy; check settings before saving.", true);
+  }
+}
+
+function fill(p) {
+  $("f-number").value = p.number || "";
+  $("f-date").value = p.date || "";
+  $("f-language").value = p.language || "urdu";
+  $("f-title").value = p.title || "";
+  $("f-title_ur").value = p.title_ur || "";
+  const block = (st) => (st || []).map((s) => s.join("\n")).join("\n\n");
+  $("f-roman").value = block(p.roman);
+  $("f-urdu").value = block(p.urdu);
+  $("f-preface").value = (p.preface || []).join("\n\n");
+  $("f-glossary").value = (p.glossary || []).map((g) => `${g.roman.join("/")} = ${g.urdu.join("/")} = ${g.meaning}`).join("\n");
+  const t = p.tashreeh || {};
+  const tl = [];
+  if (t.poem) tl.push(t.poem.join("\n\n"));
+  for (const k of Object.keys(t)) if (k !== "poem") tl.push(`## ${k}\n${t[k].join("\n\n")}`);
+  $("f-tashreeh").value = tl.join("\n\n");
+  refresh();
+}
+
+function collect() {
+  const md = [
+    "---",
+    `number: ${$("f-number").value}`,
+    `title: ${$("f-title").value.trim()}`,
+    `title_ur: ${$("f-title_ur").value.trim()}`,
+    `date: ${$("f-date").value}`,
+    `language: ${$("f-language").value}`,
+    "---",
+    "# Roman", $("f-roman").value, "",
+    "# Urdu", $("f-language").value === "english" ? "" : $("f-urdu").value, "",
+    "# Preface", $("f-preface").value, "",
+    "# Glossary", $("f-glossary").value, "",
+    "# Tashreeh", $("f-tashreeh").value, "",
+  ].join("\n");
+  const p = parsePoem(md);
+  p.notify = $("f-notify").checked;
+  return p;
+}
+
+/* live preview */
+function el(tag, cls, ...kids) { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids); return e; }
+function refresh() {
+  $("urdu-wrap").style.display = $("f-language").value === "english" ? "none" : "";
+  const p = collect();
+  const probs = shapeProblems(p);
+  const shape = $("shape");
+  shape.replaceChildren();
+  if (p.roman.length) {
+    if (probs.length) probs.forEach((m) => shape.append(el("p", "warn", "⚠ " + m)));
+    else shape.append(el("p", "ok", `✓ ${p.roman.length} stanzas, ${p.roman.flat().length} lines` + (p.urdu ? " — Roman and Urdu line up." : ".")));
+  }
+  const look = buildLookup([...p.glossary, ...POEMS.flatMap((x) => x.glossary || [])]);
+  const words = (line, script) => annotate(line, script === "urdu" ? look.urdu : look.roman, script).map((s) => {
+    if (!s.entry) return s.text;
+    const w = el("span", "w", s.text); w.title = s.entry.meaning; return w;
+  });
+  const pv = $("preview");
+  pv.replaceChildren(...p.roman.map((st, si) => {
+    const us = (p.urdu && p.urdu[si]) || [];
+    return el("div", "stanza both", ...st.map((line, li) => el("div", "pair",
+      ...(us[li] ? [Object.assign(el("p", "line u", ...words(us[li], "urdu")), { dir: "rtl" })] : []),
+      el("p", "line r", ...words(line, "roman")))));
+  }));
+  if (!p.roman.length) pv.append(el("p", "hint", "The poem will appear here as you write."));
+}
+let t; document.addEventListener("input", () => { clearTimeout(t); t = setTimeout(refresh, 250); });
+$("f-language").onchange = refresh;
+
+/* glossary suggestions */
+$("suggest").onclick = () => {
+  const p = collect();
+  const have = new Set(p.glossary.flatMap((g) => g.roman.map(normRoman)));
+  const text = " " + p.roman.flat().map(normRoman).join(" ") + " ";
+  const seen = new Set();
+  const add = [];
+  for (const g of POEMS.flatMap((x) => x.glossary || [])) {
+    const k = g.roman.map(normRoman).find((r) => text.includes(" " + r + " "));
+    if (!k || have.has(k) || seen.has(k)) continue;
+    seen.add(k);
+    add.push(`${g.roman.join("/")} = ${g.urdu.join("/")} = ${g.meaning}`);
+  }
+  if (!add.length) return status("No new suggestions — earlier glosses already apply automatically.");
+  $("f-glossary").value = ($("f-glossary").value.trim() + "\n" + add.join("\n")).trim();
+  status(`Added ${add.length} word(s). Check the Urdu spellings match this poem.`);
+  refresh();
+};
+
+/* GitHub */
+function toB64(str) {
+  const bytes = new TextEncoder().encode(str); let bin = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+function fromB64(b64) {
+  const bin = atob(b64.replace(/\s/g, "")); const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+async function gh(path, opts = {}) {
+  const owner = S.get("owner"), repo = S.get("repo"), token = S.get("token");
+  if (!owner || !repo || !token) throw new Error("GitHub settings missing");
+  const r = await fetch(`https://api.github.com/repos/${owner}/${repo}/${path}`, {
+    ...opts,
+    headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", ...(opts.headers || {}) },
+  });
+  if (!r.ok) throw new Error(`${r.status} ${(await r.json().catch(() => ({}))).message || r.statusText}`);
+  return r.json();
+}
+
+function validate(p) {
+  if (!p.number) return "Give the poem a number.";
+  if (!p.roman.length) return "The Roman verses are empty.";
+  if (p.language === "urdu" && !p.urdu) return "Add the Urdu script (or set the language to English).";
+  const probs = shapeProblems(p);
+  if (probs.length) return "Roman and Urdu don’t line up: " + probs[0];
+  return null;
+}
+
+$("download").onclick = () => {
+  const p = collect();
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([serializePoem(p)], { type: "text/markdown" }));
+  a.download = `${pad(p.number)}.md`; a.click();
+};
+
+$("publish").onclick = async () => {
+  const p = collect();
+  const bad = validate(p);
+  if (bad) return status(bad, true);
+  const path = loadedPath || `poems/${pad(p.number)}.md`;
+  const isNew = !loadedSha;
+  if (isNew && POEMS.some((x) => x.number === p.number) && !confirm(`Poem No. ${p.number} already exists. Overwrite it?`)) return;
+  $("publish").disabled = true;
+  status(isNew ? "Publishing…" : "Saving…");
+  try {
+    let sha = loadedSha;
+    if (isNew) { try { sha = (await gh(`contents/${path}?ref=${encodeURIComponent(S.get("branch") || "main")}`)).sha; } catch {} }
+    const res = await gh(`contents/${path}`, {
+      method: "PUT",
+      body: JSON.stringify({
+        message: `${sha ? "Update" : "Add"} poem ${p.number}${p.title ? ": " + p.title : ""}`,
+        content: toB64(serializePoem(p)),
+        branch: S.get("branch") || "main",
+        ...(sha ? { sha } : {}),
+      }),
+    });
+    loadedSha = res.content.sha; loadedPath = path;
+    status(sha
+      ? "Saved ✓ — the site will show the changes in a minute or two."
+      : "Published ✓ — live in a minute or two" + (p.notify ? ", and she’ll get the email right after." : "."));
+    $("publish").textContent = "Save changes";
+    $("f-notify").checked = false; $("f-notify").disabled = true;
+  } catch (e) {
+    status("Couldn’t publish: " + e.message, true);
+  } finally {
+    $("publish").disabled = false;
+  }
+};
+</script>
+</body>
+</html>

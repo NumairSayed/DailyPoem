@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Har Roz</title>
+<meta name="description" content="A poem, every day.">
+<meta name="theme-color" content="#f6f0e6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14121a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 6c6 10 18 14 18 28a18 18 0 0 1-36 0C14 20 26 16 32 6z' fill='%239b3d48'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script>
+  // apply saved theme before paint
+  (function () {
+    var t = localStorage.getItem("hr-theme");
+    if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "day";
+    document.documentElement.dataset.theme = t;
+    var s = localStorage.getItem("hr-scale");
+    if (s) document.documentElement.style.setProperty("--scale", s);
+  })();
+</script>
+<script src="config.js"></script>
+</head>
+<body>
+  <header class="bar" id="bar">
+    <a class="bar-home" href="#/" aria-label="All poems">
+      <span class="bar-mark" aria-hidden="true"></span><span id="bar-title">Har Roz</span>
+    </a>
+    <nav class="bar-tools" id="tools"></nav>
+  </header>
+
+  <main id="app" aria-live="polite"></main>
+
+  <div class="pop" id="pop" role="tooltip" hidden>
+    <div class="pop-ur" id="pop-ur" dir="rtl" lang="ur"></div>
+    <div class="pop-ro" id="pop-ro"></div>
+    <div class="pop-mean" id="pop-mean"></div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
