@@ -16,6 +16,7 @@ import smtplib
 import ssl
 import sys
 from email.message import EmailMessage
+from email.utils import formatdate, make_msgid
 
 
 def parse(path):
@@ -59,31 +60,29 @@ def build(path, site_url, site_name):
     link = site_url.rstrip("/") + f"/#/{n}"
     first = roman[0] if roman else []
     heading = title or (first[0] if first else f"Poem {n}")
-    subject = f"A new poem for you — {heading}"
+    subject = f"Today's poem: {heading}" if title else "Today's poem"
 
     plain = "\n".join(
-        [heading, ""] + ["\n".join(s) + "\n" for s in roman] + [f"Read it here: {link}"]
+        [heading + (f"  ({title_ur})" if title_ur else ""), ""]
+        + ["\n".join(s) + "\n" for s in roman]
+        + [f"Read it in Urdu too, with the meanings: {link}"]
     )
 
+    # Kept deliberately simple, like a personal note: plain text-heavy HTML,
+    # one ordinary link, no buttons or layout tables (these trip junk filters).
     e = html.escape
     stanza_html = "".join(
-        '<p style="margin:0 0 22px">' + "<br>".join(e(l) for l in s) + "</p>" for s in roman[:2]
+        '<p style="margin:0 0 1.2em">' + "<br>".join(e(l) for l in s) + "</p>" for s in roman
     )
-    more = len(roman) > 2
-    body = f"""<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#f6f0e6">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f6f0e6;padding:40px 16px">
-<tr><td align="center">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#fffcf6;border:1px solid #e2d7c6;border-radius:18px">
-<tr><td style="padding:44px 36px 40px;text-align:center;font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif;color:#2c2520">
-  <div style="font-size:11px;letter-spacing:4px;text-transform:uppercase;color:#968a7d">{e(site_name)} · No. {e(str(n))}</div>
-  <div style="font-size:28px;line-height:1.3;margin:14px 0 4px;{'' if title else 'font-style:italic;'}">{e(heading)}</div>
-  {f'<div dir="rtl" style="font-size:22px;color:#9b3d48;margin-bottom:4px">{e(title_ur)}</div>' if title_ur else ''}
-  <div style="color:#9b3d48;margin:18px 0 26px;font-size:14px">— ◆ —</div>
-  <div style="font-size:18px;line-height:1.75;font-style:italic;color:#4a413a">{stanza_html}{'<p style="margin:0;color:#968a7d">…</p>' if more else ''}</div>
-  <a href="{e(link)}" style="display:inline-block;margin-top:26px;padding:12px 28px;border-radius:999px;background:#9b3d48;color:#fffcf6;text-decoration:none;font-size:16px;letter-spacing:1px">Read the whole poem</a>
-  {'<div style="margin-top:14px;font-size:13px;color:#968a7d;font-style:italic">in Urdu and Roman, with its meanings</div>' if urdu else ''}
-</td></tr></table>
-</td></tr></table></body></html>"""
+    body = f"""<!doctype html><html><head><meta charset="utf-8"></head>
+<body style="margin:0;padding:24px 16px;font-family:Georgia,'Times New Roman',serif;color:#2c2520;font-size:17px;line-height:1.7">
+<div style="max-width:520px;margin:0 auto">
+<p style="margin:0 0 .2em;font-size:22px">{e(heading)}</p>
+{f'<p dir="rtl" style="margin:0 0 1em;font-size:19px;color:#9b3d48;text-align:left">{e(title_ur)}</p>' if title_ur else '<p style="margin:0 0 1em"></p>'}
+<div style="font-style:italic;color:#3d352f">{stanza_html}</div>
+<p style="margin:1.6em 0 0;font-size:15px;color:#6b6058">Read it {"in Urdu too, with the meanings of the words" if urdu else "on the site"}:<br>
+<a href="{e(link)}" style="color:#9b3d48">{e(link)}</a></p>
+</div></body></html>"""
     return subject, plain, body
 
 
@@ -108,8 +107,11 @@ def main(paths):
         subject, plain, body = build(p, site_url, site_name)
         m = EmailMessage()
         m["Subject"] = subject
-        m["From"] = f"{os.environ.get('FROM_NAME', site_name)} <{user}>"
+        m["From"] = f"{os.environ.get('FROM_NAME') or site_name} <{user}>"
         m["To"] = ", ".join(to)
+        m["Reply-To"] = user
+        m["Date"] = formatdate(localtime=True)
+        m["Message-ID"] = make_msgid(domain=user.split("@")[-1])
         m.set_content(plain)
         m.add_alternative(body, subtype="html")
         msgs.append((p, m))

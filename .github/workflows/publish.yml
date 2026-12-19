@@ -78,4 +78,5 @@ jobs:
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           NOTIFY_TO: ${{ secrets.NOTIFY_TO }}
           SITE_URL: ${{ vars.SITE_URL }}
+          FROM_NAME: ${{ vars.FROM_NAME }}
         run: python3 scripts/notify.py ${{ needs.build.outputs.new_poems }}
