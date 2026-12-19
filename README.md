@@ -54,7 +54,3 @@ You can also add `poems/023.md` by hand and push. The file format is described a
 - **Skipping the email**: untick the box, or put `notify: no` in the file.
 
 Change the site name and tagline in `site/config.js`.
-
-## About SMS
-
-There is no reliable free SMS service, especially to Indian numbers. Twilio's trial only sends to verified numbers and adds a trial banner to every message. Paid gateways like Fast2SMS cost money. So the site sends email only. If a phone ping is wanted later, a Telegram bot is a free option.
