@@ -556,3 +556,30 @@ Kya mera din yeh aakhri tha
 
 
 
+## 24
+###  Main apne aap se puchta hun
+Tere Sardi aur garmi ki hasasiyat me soche libaas
+Koun tujh se door hai aur kis ke hai tu saath
+Mere dil ko kyun hai tera itna shouq,
+main apne aap se puchta hun
+
+Maine shouq se dekhe hain tere khwaab
+Haseen gehri neendon mein bhi aur ta hayaat
+Kyun Teri awaaz laati hai meri bechainiyon key fout,
+main apne aap se poochta hun
+
+Teri ghira mein band nazrein ya tera pakeezah hijab
+Tere daaman mein latke hare phool ya sharm se buna siyaab
+Kya in hi pehnaave ka laga hai dil ko zouq,
+main apne aap se poochta hun
+
+Tera roz-marrah me bhi panapna jaise shajare gulab
+Teri khushmizajgi mein khulne mere dil ke naye abwaab
+Kyun Teri naraazgi mein badhta hai dil ka khouf,
+main apne aap se poochta hun
+
+Main kitne sawaal puchun ke milein saare jawaab
+Mujhe mere huqooq batao to karein meri haq talfi ke hisaab
+Kab karogi mere saamne apna dil be niqaab,
+main ab yeh aap se poochta hun.
+
