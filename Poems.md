@@ -583,3 +583,145 @@ Mujhe mere huqooq batao to karein meri haq talfi ke hisaab
 Kab karogi mere saamne apna dil be niqaab,
 main ab yeh aap se poochta hun.
 
+
+## 25
+### Mera aur khayal karo na
+Mujhpe faakon ki noubat tumne to nahi bheji
+Meri khud me panapti bekhudi, tumne to nahi bheji
+Meri khairiyat hi ke waastey kuch sawaal karo na
+Mujhe akela chod kyun Diya mera aur khayal karo na
+
+Mujhse meri tanhai ke sawaalat karo
+Mujh se baaton hi baaton me khurafaat karo
+Meri bewakoofi se naraaz ho kar mujh pe malaal karo na
+Meri tanhai ke hi khatir mera aur khayal karo na
+
+Meri tabiyat ki khair poocho aur poocho mere haal
+Mere aashiyane me tuloo dard pe kyun nahi karti zawaal
+Mujhe ghum ke andheron se jalta mashaal karo na
+Mehez humdardi ke hi khatir mera aur khayal karo na
+
+Tumse baantne ki hi shart me sari nematein qubool hain
+Tumpe marne ki chahat ka hi sabab is pyaar ka nuzool hai
+Mere deed ke aashiyane me husne jamaal karo na
+Mujh se mil kar ke mera aur khayal karo na
+
+Meri aazmaish ke din ab tamam hone se bhi mehroom
+Mehroom hun main aur ban chuka hun intezari ka mafhoom
+Ek nazar ko hi dikh ke berang aankhon ko gulaal karo na
+Meri khair ki dua karo mera thoda aur khayal karo na
+
+## 26
+###  Mujhe bataana
+Aisi deewangi kya dekhi hai kahin to bataana
+Aisi bekhudi ki sabaa kabhi chali ho to bataana
+Maine benaam ho ke hi tumhe apna banana chaaha ba khuda
+Aise bin jaane wafaa kabhi dekhi ho to bataana
+
+Aisi khairiyat kabhi kisi ki li ho to bataana
+Yun fikr kisi ki kabhi hui ho to bataana
+Mera khayaal agar roz ek baar ko bhi aaye to ganeemat
+Ek se zaaid agar tasawwur hua ho to bataana
+
+Mere dil ko yun baandh ke kya iraada hai zara bataana
+Jo ye roz roz ke mukhtalif iqraar hain is ki tashreeh to bataana
+Mere khud se sochne ki hiqmat ne waqf liya hai abhi abhi
+Tumhari zubaan me itni lazzat bakhshi hai to inke anjaam bhi bataana
+
+In chaahat ki lehron me doobne ki soorat to bataana
+Kisi ki zindagi ban ke kaisa lagta hai zara bataana
+Digar sailaab to meri ankhon se ojhal hain in dinon
+Mere pyaar ke abr me kaisa samaa hai zara bataana
+
+Maine bohot fikr se tum pe dil nilaam kiya hai jaana
+Meri ankhon me agar pyaar ke alawah kuch dikhe toh bataana
+Meri niyat toh saaf aur sapne chote par haseen hain na
+In ke iqraar mein kabhi gustakhi hui ho toh bataana
+
+
+## 27
+### Azmaaish
+
+Main apni aadaton me dekhun to tere nazariye ki tasweer hai
+Main apni ankhon me dekhun to teri deed ka fakeer hai 
+Mere dinon me ab arson se mushabihat badh rahi hain
+Teri intezari ke sikkon se dil ke sare khaane bhar diye hai
+Teri deed ko gareeb ye ashiq in hi sikkon se Ameer hai
+
+Ab kaam hi nahi aate mashware aur hamdardi ke alfaaz
+Sukoon-o-itminaan ko pohnche musalla-e-namaz
+Sajdon ki soorat mein bhi ho tasawwur-e-mulaqaat
+Sanam bas karo zyaadti, ab intezar bhi hain umr daraaz
+
+Mere khwab itne ajeeb o gareeb ke kaise ho bayaan
+Kabhi muntazir jo teri choukhat pe dhundhe jahaan
+Kabhi maddahe gul jo dekhe tere surkh jodon me bandha samaa
+Kabhi Shurb al Khamr ke jurm me tujh se khouf me kaanpe zubaan
+Inhein Haqeeqat banne se qabl karo na'bood mere saare gumaan 
+
+## 28
+### Tum aur Tumhara aana
+
+Tum sa kabhi dekha nahi, kabhi chaaha nahi, jaana nahin aise
+Tum aakhri sutoon meri imaarat kaamil karne ki jaise
+
+Tum se hai din ke aagaz aur raaron ke khwaab jaise
+Tum par hi dua hai khatam ho meri aakhri sans jaise
+
+Tum ne jab se dekha meri tarf phool barse ho jaise
+Tum tak hi thi meri yaar ki talaash, lagta ho jaise
+
+Tum toh apni Haqeeqat se waqif hojao aise
+Tumhare ankhon mein mere nazariye ki roshni jo jaise
+
+Tum jo kehte ho haale dil samjhaaun kaise
+Tum woh muskurahat mein zahir kardo chahe jaise
+
+Tum mere dil ke haal ko jaante to nahin ho waise
+Tum jab chaho suna denge waise
+
+Tum jis khuda ki yaad mein rote ho jaise
+Tum us hi ke ghayal parinde ko tarsaate ho kaise
+
+Tum nahin ho to kya kya batayein aur kaise
+Tum ho to jaano aur aao to samjhayein kaise
+
+Tum aao to dekhein barsaat hoti hai kaise
+Tum mousam ki muntazir to nahin, ab bahaane kaise
+
+Tumhein to thak kar ke laut aana tha, ab intezar kaise
+Tum ab aur kahili mein izaafa karogi kaise
+
+## 29
+### Wapas to aoge na?
+
+Maine aise aise din kaate Hain 
+Jaise bahaar ki intezaar me gule baag
+Mere aangan bhi ab muntazir hain tere aaftab ko 
+In pe aake kuch sanam roshni to barsaoge na
+
+Meri ankhein thak kar jo so jayein
+Inhe laut kar ke uthaoge na
+Mujhe door se behla phuslane ke jurm ka kya jurmaana
+Bas itna bata do wapas aaakar nazrein to milaoge na
+
+Kyun aa kar ke jaane ke din aayen hai mujhpe
+Aa kar ke itna to bataoge na
+Maine kaii nazaare roke hain ke saath dekhenge
+ab mere bulaane par toh aaoge na
+
+Mere sunne aur samajhne ki salahiyat jo tamaam pe hai
+Inhein laut kar ke toh uthaoge na
+Jisey maine chaaha tha bin jaane pehchaane
+Us hi Sarah ko wapas toh laoge na
+
+Meri nazmon ki Haqeeqat jaan kar hi
+Afosos me to batlaoge na
+Agar aana ho to thoda jald hi aana hai tumhe
+Is khaaq ke malbe pe phir se ghar banaoge na
+
+Meri raah takne ki hi laaj rakh kar
+Mujhe aakar, bulaoge na
+Jo gaye ho wapas aane ke liye
+tum wapas to aoge na
+
